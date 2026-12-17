@@ -40,7 +40,13 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: installers-linux
-          path: release/*
+          path: |
+            release/*.AppImage
+            release/*.deb
+            release/*.rpm
+            release/*.tar.gz
+            release/*.sh
+            release/*.zip
           if-no-files-found: error
 
   windows:
@@ -100,6 +106,7 @@ jobs:
           done
           ls -lh dist-files
           for f in dist-files/*; do
+            [ -f "$f" ] || continue
             name=$(basename "$f")
             ok=0
             for attempt in 1 2 3 4; do
