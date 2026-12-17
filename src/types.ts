@@ -21,6 +21,7 @@ export type Landform = 'original' | 'continental' | 'archipelago' | 'plateau';
 export type Relief = 'very_flat' | 'flat' | 'hilly' | 'mountainous' | 'alpine';
 export type Difficulty = 'easy' | 'medium' | 'hard';
 export type EngineKind = '3d' | 'iso' | 'classic';
+export type GraphicsQuality = 'low' | 'medium' | 'high';
 export type Lang =
   | 'fr' | 'en' | 'es' | 'it' | 'pt' | 'ar' | 'de'
   // Langues turciques
@@ -155,6 +156,11 @@ export interface GameSettings {
   grid: boolean;
   contours: boolean;
   volume: number;
+  uiScale: number;
+  reduceMotion: boolean;
+  quality: GraphicsQuality;
+  autosaveOnExit: boolean;
+  pauseOnBlur: boolean;
 }
 
 export type ToolId =

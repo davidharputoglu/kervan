@@ -226,6 +226,16 @@ html[data-retro='true'] body {
   background: #1f4f7a;
 }
 
+/* Réduction des animations (option des paramètres) */
+html[data-reduce-motion='true'] *,
+html[data-reduce-motion='true'] *::before,
+html[data-reduce-motion='true'] *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+  scroll-behavior: auto !important;
+}
+
 /* Animations douces */
 @keyframes floaty {
   0%, 100% { transform: translateY(0); }

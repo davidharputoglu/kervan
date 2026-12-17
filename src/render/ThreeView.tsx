@@ -4,7 +4,7 @@ import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import type { Engine } from '../game/sim';
 import { getModel } from '../game/sim';
 import { COMPANY_COLORS, INDUSTRY_INFO, STATION_INFO, MODE_NET } from '../data';
-import type { Climate, TransportMode } from '../types';
+import type { Climate, GraphicsQuality, TransportMode } from '../types';
 
 export interface ViewApi {
   focusTile(tx: number, ty: number): void;
@@ -15,6 +15,7 @@ interface Props {
   toolActive: boolean;
   grid: boolean;
   contours: boolean;
+  quality?: GraphicsQuality;
   apiRef: React.MutableRefObject<ViewApi | null>;
   onTileDown: (x: number, y: number) => void;
   onTileUp: (x: number, y: number) => void;
@@ -57,10 +58,16 @@ function terrainColor(h: number, climate: Climate, contours: boolean, target: TH
   target.copy(c1);
 }
 
-export function ThreeView({ engine, toolActive, grid, contours, apiRef, onTileDown, onTileUp }: Props) {
+function qualityRatio(q: GraphicsQuality): number {
+  if (q === 'low') return 0.8;
+  if (q === 'medium') return Math.min(window.devicePixelRatio, 1.5);
+  return Math.min(window.devicePixelRatio, 2);
+}
+
+export function ThreeView({ engine, toolActive, grid, contours, quality = 'high', apiRef, onTileDown, onTileUp }: Props) {
   const mountRef = useRef<HTMLDivElement>(null);
-  const propsRef = useRef({ engine, toolActive, grid, contours, onTileDown, onTileUp });
-  propsRef.current = { engine, toolActive, grid, contours, onTileDown, onTileUp };
+  const propsRef = useRef({ engine, toolActive, grid, contours, quality, onTileDown, onTileUp });
+  propsRef.current = { engine, toolActive, grid, contours, quality, onTileDown, onTileUp };
 
   useEffect(() => {
     const mount = mountRef.current;
@@ -69,8 +76,8 @@ export function ThreeView({ engine, toolActive, grid, contours, apiRef, onTileDo
     const S = engine.state.size;
     const half = S / 2;
 
-    const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    const renderer = new THREE.WebGLRenderer({ antialias: propsRef.current.quality !== 'low', powerPreference: 'high-performance' });
+    renderer.setPixelRatio(qualityRatio(propsRef.current.quality));
     renderer.setSize(mount.clientWidth, mount.clientHeight);
     renderer.shadowMap.enabled = false;
     mount.appendChild(renderer.domElement);
@@ -575,10 +582,16 @@ export function ThreeView({ engine, toolActive, grid, contours, apiRef, onTileDo
     // ---------- Boucle de rendu ----------
     let raf = 0;
     let lastT = performance.now();
+    let lastQuality: GraphicsQuality = propsRef.current.quality;
     const loop = (now: number) => {
       raf = requestAnimationFrame(loop);
       const dt = Math.min(0.1, (now - lastT) / 1000);
       lastT = now;
+      if (propsRef.current.quality !== lastQuality) {
+        lastQuality = propsRef.current.quality;
+        renderer.setPixelRatio(qualityRatio(lastQuality));
+        onResize();
+      }
       engine.advance(dt);
 
       // Contrôles souris selon l'outil actif

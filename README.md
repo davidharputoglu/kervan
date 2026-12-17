@@ -63,20 +63,36 @@ Le workflow GitHub Actions [`.github/workflows/build-installers.yml`](.github/wo
 - **Simulation** : 11 modes de transport (train, bus, camion, taxi, vélo, avion, navire, aéroglisseur, tramway, dirigeable, monorail), évolution historique 1950–2050+, 14 cargaisons, 11 industries avec chaînes de production, croissance des villes, économie (revenus à la distance, entretien, emprunts à intérêt, bilan mensuel), pannes selon la difficulté.
 - **Construction** : voies ferrées, routes, pistes cyclables, tramways, monorails, canaux (clic-glisser), 10 types de gares, dépôts, HQ, bulldozer, nivellement, inspection des tuiles.
 - **Rendu & HUD** : vue 3D WebGL Three.js ou isométrique 2.5D, minimap interactive, barre supérieure (trésorerie, date, vitesse pause/×1/×2/×4, menus), barre d’outils, répertoires (villes, industries, gares, aide), barre d’état.
-- **Paramètres** : 27 langues — français, anglais, espagnol, italien, portugais, arabe, allemand et 20 langues turciques (turc, azéri, turkmène, ouzbek, kazakh, kirghiz, tatar, bachkir, ouïghour, sakha, tchouvache, tatar de Crimée, gagaouze, karakalpak, koumyk, karatchaï-balkar, nogaï, touva, khakasse, altaï) ; arabe et ouïghour en RTL —, 7 devises, difficulté, moteur graphique, grille, courbes de niveau, volume (effets sonores synthétisés).
+- **Paramètres** (4 onglets : Affichage & jeu, Apparence, Audio, Données & réglages) :
+  - **Affichage & jeu** : 27 langues — français, anglais, espagnol, italien, portugais, arabe, allemand et 20 langues turciques (turc, azéri, turkmène, ouzbek, kazakh, kirghiz, tatar, bachkir, ouïghour, sakha, tchouvache, tatar de Crimée, gagaouze, karakalpak, koumyk, karatchaï-balkar, nogaï, touva, khakasse, altaï) ; arabe et ouïghour en RTL —, 7 devises, difficulté, moteur graphique (3D, isométrique, classique), qualité graphique (basse, moyenne, haute), taille de l’interface (85 à 130 %), grille, courbes de niveau, réduction des animations, bouton plein écran, sauvegarde automatique en quittant, pause quand la fenêtre perd le focus, bloc « À propos » (version, auteur, licence, GitHub).
+  - **Apparence** : thèmes et créateur de thèmes personnalisés (aperçu en direct, export/import JSON).
+  - **Audio** : volume, coupure du son, test des effets (synthèse Web Audio).
+  - **Données & réglages** : export/import des paramètres en JSON, réinitialisation des paramètres, effacement des sauvegardes locales avec confirmation.
+
+## Avertissement (disclaimer)
+
+Kervan est un jeu vidéo de divertissement et d’apprentissage, fourni **« en l’état »**, sans garantie expresse ou implicite de fonctionnement, de disponibilité ou d’adéquation à un usage particulier. Les données économiques, horaires, vitesses, prix et capacités sont simplifiés et ne reflètent pas la réalité. L’auteur ne peut être tenu responsable d’une perte de sauvegarde, d’une perte de données ou d’un dommage indirect lié à l’utilisation du logiciel.
+
+Des parties du code, des textes, des traductions et des données ont été rédigées avec l’aide d’outils d’intelligence artificielle (IA). Des erreurs ou des traductions imparfaites peuvent subsister ; elles n’ont pas de valeur contractuelle. Signalez-les à kasparof57@gmail.com.
+
+Kervan est un hommage non officiel à Transport Tycoon (Chris Sawyer, 1994) et à OpenTTD. Kervan n’est affilié ni à Chris Sawyer, ni à l’équipe OpenTTD, ni à aucun constructeur ou transporteur cité. Les noms de véhicules et de marques sont utilisés de façon descriptive ; toutes les marques citées appartiennent à leurs propriétaires respectifs. Les graphismes, sons et cartes d’OpenTTD ne sont pas réutilisés.
+
+La page « Mentions légales » de l’application contient le texte complet : licence MIT, auteur et crédits, avertissement et marques, vie privée et stockage local. Elle est rédigée en français ; le texte français fait foi.
+
+## Confidentialité et données
+
+Kervan ne demande aucun compte et ne collecte aucune donnée personnelle : aucune donnée n’est envoyée à un serveur, le jeu fonctionne hors ligne, sans traceur, sans publicité et sans analyse d’audience. Les sauvegardes, thèmes personnalisés et paramètres sont stockés uniquement en local : `localStorage` dans le navigateur, dossier utilisateur de l’application en version bureau (`~/.config/Kervan` sous Linux, `%APPDATA%\Kervan` sous Windows). Les sauvegardes et réglages s’effacent depuis le jeu (écran de chargement, onglet « Données & réglages »).
 
 ## Licence
 
 Code publié sous licence MIT — voir le fichier [LICENSE](LICENSE). Copyright (c) 2026 David HARPUTOGLU.
 
-## Auteur
+## Auteur et crédits
 
-Kervan est conçu et développé par **David HARPUTOGLU**, avec l’aide d’outils d’intelligence artificielle (IA).
+Kervan est conçu et développé par **David HARPUTOGLU**, avec l’aide d’outils d’intelligence artificielle (IA) : code, textes, traductions et une partie des données de jeu préparés avec cette assistance, sous la direction et la responsabilité de l’auteur.
 
 - E-mail : kasparof57@gmail.com
 - GitHub : https://github.com/davidharputoglu/kervan
-- Version actuelle : 0.1.0
-
-## Mentions
-
-Projet hommage à OpenTTD et Transport Tycoon, sans affiliation. Licence MIT. Toutes les données sont stockées localement dans le navigateur (localStorage).
+- Version actuelle : 0.1.0 — Licence MIT
+- Hommage : Transport Tycoon (Chris Sawyer, 1994) et OpenTTD (projet libre, non affilié)
+- Technologies : React, TypeScript, Vite, Tailwind CSS, Three.js, Electron, Web Audio API, SVG vectoriel

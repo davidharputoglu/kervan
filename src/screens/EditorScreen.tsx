@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { t } from '../i18n';
-import type { Climate, EngineKind, GameState, IndustryType } from '../types';
+import type { Climate, EngineKind, GameState, GraphicsQuality, IndustryType } from '../types';
 import { Engine, makeDefaultCompany } from '../game/sim';
 import { generateMapData } from '../game/mapgen';
 import { INDUSTRY_INFO, INDUSTRY_TYPES, MAP_SIZES, genCeoName, genCompanyName, randomPortrait } from '../data';
@@ -13,6 +13,7 @@ interface Props {
   engineKind: EngineKind;
   grid: boolean;
   contours: boolean;
+  quality?: GraphicsQuality;
   onPlay: (state: GameState) => void;
   onBack: () => void;
 }
@@ -35,7 +36,7 @@ function makeEditorEngine(size: number, seed: number, climate: Climate): Engine 
   return new Engine(state);
 }
 
-export default function EditorScreen({ engineKind, grid, contours, onPlay, onBack }: Props) {
+export default function EditorScreen({ engineKind, grid, contours, quality = 'high', onPlay, onBack }: Props) {
   const [size, setSize] = useState(128);
   const [climate, setClimate] = useState<Climate>('temperate');
   const [seed, setSeed] = useState(() => Math.floor(Math.random() * 999999) + 1);
@@ -156,7 +157,7 @@ export default function EditorScreen({ engineKind, grid, contours, onPlay, onBac
 
       <div className="relative flex-1 overflow-hidden">
         {engineKind === '3d' ? (
-          <ThreeView engine={engine} toolActive={true} grid={grid} contours={contours} apiRef={apiRef} onTileDown={onTileDown} onTileUp={onTileUp} />
+          <ThreeView engine={engine} toolActive={true} grid={grid} contours={contours} quality={quality} apiRef={apiRef} onTileDown={onTileDown} onTileUp={onTileUp} />
         ) : (
           <IsoView engine={engine} toolActive={true} grid={grid} contours={contours} classic={engineKind === 'classic'} apiRef={apiRef} onTileDown={onTileDown} onTileUp={onTileUp} />
         )}

@@ -31,6 +31,11 @@ const DEFAULT_SETTINGS: GameSettings = {
   grid: false,
   contours: false,
   volume: 0.45,
+  uiScale: 1,
+  reduceMotion: false,
+  quality: 'high',
+  autosaveOnExit: true,
+  pauseOnBlur: false,
 };
 
 function loadSettings(): GameSettings {
@@ -38,7 +43,9 @@ function loadSettings(): GameSettings {
     const raw = localStorage.getItem(SETTINGS_KEY);
     if (!raw) return { ...DEFAULT_SETTINGS };
     const parsed = JSON.parse(raw) as Partial<GameSettings>;
-    return { ...DEFAULT_SETTINGS, ...parsed };
+    const merged = { ...DEFAULT_SETTINGS, ...parsed };
+    if (typeof merged.uiScale !== 'number' || merged.uiScale < 0.75 || merged.uiScale > 1.35) merged.uiScale = 1;
+    return merged;
   } catch {
     return { ...DEFAULT_SETTINGS };
   }
@@ -85,6 +92,8 @@ export default function App() {
     setActiveThemeId(theme.id);
     document.documentElement.lang = settings.lang;
     document.documentElement.dir = isRtl(settings.lang as Lang) ? 'rtl' : 'ltr';
+    document.documentElement.style.zoom = String(settings.uiScale);
+    document.documentElement.dataset.reduceMotion = settings.reduceMotion ? 'true' : 'false';
   }, [settings, customThemes]);
 
   const navigate = useCallback((s: Screen) => {
@@ -151,7 +160,7 @@ export default function App() {
       case 'load':
         return <LoadScreen onLoad={loadGameState} onBack={() => navigate('home')} />;
       case 'editor':
-        return <EditorScreen engineKind={settings.engine as EngineKind} grid={settings.grid} contours={settings.contours} onPlay={startGame} onBack={() => navigate('home')} />;
+        return <EditorScreen engineKind={settings.engine as EngineKind} grid={settings.grid} contours={settings.contours} quality={settings.quality} onPlay={startGame} onBack={() => navigate('home')} />;
       case 'tutorial':
         return <TutorialScreen onBack={() => navigate('home')} />;
       case 'settings':

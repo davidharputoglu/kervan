@@ -90,6 +90,26 @@ export default function GameScreen({ engine, settings, updateSettings, customThe
     engine.state.difficulty = settings.difficulty;
   }, [engine, settings.difficulty]);
 
+  // Pause automatique quand la fenêtre perd le focus (option)
+  useEffect(() => {
+    if (!settings.pauseOnBlur) return;
+    const pause = () => {
+      if (engine.speed !== 0) {
+        engine.speed = 0;
+        setSpeedState(0);
+      }
+    };
+    const onVisibility = () => {
+      if (document.hidden) pause();
+    };
+    window.addEventListener('blur', pause);
+    document.addEventListener('visibilitychange', onVisibility);
+    return () => {
+      window.removeEventListener('blur', pause);
+      document.removeEventListener('visibilitychange', onVisibility);
+    };
+  }, [engine, settings.pauseOnBlur]);
+
   const setSpeed = (v: number) => {
     engine.speed = v;
     setSpeedState(v);
@@ -259,7 +279,7 @@ export default function GameScreen({ engine, settings, updateSettings, customThe
   };
 
   const exitToHome = () => {
-    autosave(st);
+    if (settings.autosaveOnExit) autosave(st);
     onExit();
   };
 
@@ -349,7 +369,7 @@ export default function GameScreen({ engine, settings, updateSettings, customThe
       {/* ---------- ZONE DE JEU ---------- */}
       <div className="relative flex-1 overflow-hidden">
         {settings.engine === '3d' ? (
-          <ThreeView engine={engine} toolActive={!!tool} grid={settings.grid} contours={settings.contours} apiRef={apiRef} onTileDown={onTileDown} onTileUp={onTileUp} />
+          <ThreeView engine={engine} toolActive={!!tool} grid={settings.grid} contours={settings.contours} quality={settings.quality} apiRef={apiRef} onTileDown={onTileDown} onTileUp={onTileUp} />
         ) : (
           <IsoView key={settings.engine} engine={engine} toolActive={!!tool} grid={settings.grid} contours={settings.contours} classic={settings.engine === 'classic'} apiRef={apiRef} onTileDown={onTileDown} onTileUp={onTileUp} />
         )}

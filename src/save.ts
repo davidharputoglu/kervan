@@ -39,6 +39,10 @@ export function deleteSlot(id: string) {
   persistSlots(loadSlots().filter((s) => s.id !== id));
 }
 
+export function clearSlots() {
+  persistSlots([]);
+}
+
 export function autosave(state: GameState) {
   try {
     saveToSlot(state, 'Sauvegarde automatique', 'autosave');
