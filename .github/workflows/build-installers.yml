@@ -27,8 +27,9 @@ jobs:
       - name: Construire AppImage, deb, rpm et tar.gz
         shell: bash
         run: |
-          npx electron-builder --linux --x64 > /tmp/eb-linux.log 2>&1 || {
-            tail -n 25 /tmp/eb-linux.log | while IFS= read -r line; do echo "::error::${line}"; done
+          npx electron-builder --linux --x64 --publish never > /tmp/eb-linux.log 2>&1 || {
+            grep -iE "⨯|error|fail|cannot|not found|ENOENT|ENOSPC|no space|denied|exit code|appimage|rpmbuild" /tmp/eb-linux.log | tail -n 8 | while IFS= read -r line; do echo "::error::${line}"; done
+            tail -n 3 /tmp/eb-linux.log | while IFS= read -r line; do echo "::error::${line}"; done
             exit 1
           }
           tail -n 15 /tmp/eb-linux.log
@@ -55,8 +56,9 @@ jobs:
       - name: Construire l'installateur, le portable et l'archive zip
         shell: bash
         run: |
-          npm run dist:win > /tmp/eb-win.log 2>&1 || {
-            tail -n 25 /tmp/eb-win.log | while IFS= read -r line; do echo "::error::${line}"; done
+          npm run dist:win -- --publish never > /tmp/eb-win.log 2>&1 || {
+            grep -iE "⨯|error|fail|cannot|not found|ENOENT|ENOSPC|no space|denied|exit code" /tmp/eb-win.log | tail -n 8 | while IFS= read -r line; do echo "::error::${line}"; done
+            tail -n 3 /tmp/eb-win.log | while IFS= read -r line; do echo "::error::${line}"; done
             exit 1
           }
           tail -n 15 /tmp/eb-win.log
