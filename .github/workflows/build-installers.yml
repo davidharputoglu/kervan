@@ -83,13 +83,29 @@ jobs:
           pattern: installers-*
           merge-multiple: true
           path: dist-files
+      - name: Nettoyer les fichiers intermédiaires
+        run: rm -f dist-files/builder-debug.yml dist-files/*.yml
       - name: Publier les fichiers d'installation dans GitHub Releases
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
+          set -euo pipefail
           VERSION=$(node -p "require('./package.json').version")
           TAG="v$VERSION"
           if ! gh release view "$TAG" >/dev/null 2>&1; then
             gh release create "$TAG" --title "Kervan $VERSION" --notes "Fichiers d'installation de Kervan $VERSION pour Windows et Linux (Debian/Ubuntu, Fedora/RHEL, AppImage, script .sh, archive portable et code source)."
           fi
-          gh release upload "$TAG" dist-files/* --clobber
+          for junk in builder-debug.yml latest-linux.yml latest.yml; do
+            gh release delete-asset "$TAG" "$junk" -y >/dev/null 2>&1 || true
+          done
+          ls -lh dist-files
+          for f in dist-files/*; do
+            name=$(basename "$f")
+            ok=0
+            for attempt in 1 2 3 4; do
+              if gh release upload "$TAG" "$f" --clobber; then ok=1; break; fi
+              echo "Échec de l'envoi de $name (essai $attempt), nouvel essai…"
+              sleep 10
+            done
+            if [ "$ok" -ne 1 ]; then echo "::error::Impossible d'envoyer $name"; exit 1; fi
+          done
