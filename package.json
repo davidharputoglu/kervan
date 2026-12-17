@@ -1,0 +1,144 @@
+{
+  "name": "kervan-transport-sim",
+  "productName": "Kervan",
+  "version": "0.1.0",
+  "description": "Kervan — Simulateur de transport & logistique",
+  "author": {
+    "name": "David HARPUTOGLU",
+    "email": "kasparof57@gmail.com"
+  },
+  "homepage": "https://github.com/davidharputoglu/kervan",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "main": "electron/main.cjs",
+  "desktopName": "kervan.desktop",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --host 0.0.0.0",
+    "icon": "python3 scripts/gen-icon.py",
+    "desktop": "npm run build && electron .",
+    "dist:linux": "npm run build && electron-builder --linux AppImage deb rpm tar.gz --x64",
+    "dist:appimage": "npm run build && electron-builder --linux AppImage --x64",
+    "dist:deb": "npm run build && electron-builder --linux deb --x64",
+    "dist:rpm": "npm run build && electron-builder --linux rpm --x64",
+    "dist:win": "npm run build && electron-builder --win nsis portable zip --x64",
+    "dist:win:zip": "npm run build && electron-builder --win zip --x64",
+    "dist:sh": "node scripts/make-sh-installer.cjs",
+    "dist:source": "node scripts/make-source-archives.cjs"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "three": "^0.169.0"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.5",
+    "@types/react-dom": "^18.3.0",
+    "@types/three": "^0.169.0",
+    "@vitejs/plugin-react": "^4.3.1",
+    "autoprefixer": "^10.4.20",
+    "electron": "^45.8.1",
+    "electron-builder": "^26.18.0",
+    "postcss": "^8.4.41",
+    "tailwindcss": "^3.4.10",
+    "typescript": "^5.5.4",
+    "vite": "^5.4.2"
+  },
+  "build": {
+    "appId": "com.kervan.game",
+    "productName": "Kervan",
+    "artifactName": "Kervan-${version}-${os}-${arch}.${ext}",
+    "copyright": "Copyright (c) 2026 David HARPUTOGLU",
+    "npmRebuild": false,
+    "asar": true,
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "dist/**/*",
+      "electron/**/*",
+      "package.json",
+      "LICENSE",
+      "!node_modules/**/*"
+    ],
+    "linux": {
+      "target": [
+        {
+          "target": "AppImage",
+          "arch": ["x64"]
+        },
+        {
+          "target": "deb",
+          "arch": ["x64"]
+        },
+        {
+          "target": "rpm",
+          "arch": ["x64"]
+        },
+        {
+          "target": "tar.gz",
+          "arch": ["x64"]
+        }
+      ],
+      "executableName": "kervan",
+      "category": "Game",
+      "synopsis": "Simulateur de transport & logistique",
+      "description": "Kervan est un simulateur de transport et de logistique inspiré d'OpenTTD : trains, bus, camions, avions, navires et 27 langues.",
+      "maintainer": "David HARPUTOGLU <kasparof57@gmail.com>",
+      "syncDesktopName": true,
+      "desktop": {
+        "entry": {
+          "Name": "Kervan",
+          "Comment": "Simulateur de transport & logistique",
+          "Categories": "Game;Simulation;",
+          "StartupWMClass": "Kervan"
+        }
+      }
+    },
+    "appImage": {
+      "artifactName": "Kervan-${version}-x64.AppImage"
+    },
+    "deb": {
+      "artifactName": "kervan_${version}_amd64.deb",
+      "packageName": "kervan"
+    },
+    "rpm": {
+      "artifactName": "kervan-${version}-x86_64.rpm",
+      "packageName": "kervan",
+      "compression": "gzip",
+      "depends": ["gtk3", "libnotify", "nss", "libXScrnSaver", "libXtst", "xdg-utils", "at-spi2-core", "libuuid"]
+    },
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": ["x64"]
+        },
+        {
+          "target": "portable",
+          "arch": ["x64"]
+        },
+        {
+          "target": "zip",
+          "arch": ["x64"]
+        }
+      ],
+      "icon": "build/icon.ico"
+    },
+    "nsis": {
+      "artifactName": "Kervan-Setup-${version}.${ext}",
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Kervan"
+    },
+    "portable": {
+      "artifactName": "Kervan-Portable-${version}.${ext}"
+    }
+  }
+}

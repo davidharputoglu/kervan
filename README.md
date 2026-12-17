@@ -1,11 +1,82 @@
-<div align="center">
+# Kervan — Simulateur de Transport & Logistique
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+Application web complète de simulation de transport et de logistique inspirée d’OpenTTD, 100 % en français par défaut.
 
-  <h1>Built with AI Studio</h2>
+**Stack :** React 18 + TypeScript + Vite + Tailwind CSS + Three.js (3D WebGL) + rendu isométrique 2.5D en Canvas + Web Audio API.
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+**Auteur :** David HARPUTOGLU, avec l’aide d’outils d’intelligence artificielle (IA).
+Contact : kasparof57@gmail.com · GitHub : [davidharputoglu/kervan](https://github.com/davidharputoglu/kervan) · **Version 0.1.0**.
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
+## Lancer le projet
 
-</div>
+```bash
+npm install
+npm run dev      # serveur de développement (port 3000)
+npm run build    # vérification TypeScript + build de production
+npm run preview  # prévisualiser le build
+```
+
+## Applications de bureau (Windows / Linux)
+
+Le jeu existe aussi comme application de bureau Electron (mêmes fonctionnalités que la version web, données enregistrées localement dans le dossier utilisateur de l'application). Les paquets prêts à l'emploi sont dans `release/` :
+
+| Système | Fichier | Installation |
+|---|---|---|
+| Linux — Debian, Ubuntu, Mint… | `kervan_0.1.0_amd64.deb` | `sudo apt install ./kervan_0.1.0_amd64.deb` |
+| Linux — Fedora, RHEL, openSUSE, Mageia… | `kervan-0.1.0-x86_64.rpm` | `sudo dnf install ./kervan-0.1.0-x86_64.rpm` (ou `sudo zypper install ./kervan-0.1.0-x86_64.rpm`) |
+| Linux — toutes distributions | `Kervan-0.1.0-x64.AppImage` | `chmod +x Kervan-0.1.0-x64.AppImage` puis double-clic |
+| Linux — installateur script | `Kervan-0.1.0-linux-x64.sh` | `bash Kervan-0.1.0-linux-x64.sh` (installe dans `~/.local/share/kervan`, sans droits administrateur ; `--uninstall` pour désinstaller) |
+| Linux — archive portable | `Kervan-0.1.0-linux-x64.tar.gz` | extraire l'archive puis lancer `./kervan` |
+| Windows — installateur | `Kervan-Setup-0.1.0.exe` | double-clic puis suivre l'assistant d'installation |
+| Windows — version portable | `Kervan-Portable-0.1.0.exe` | double-clic, aucune installation |
+| Windows — archive portable | `Kervan-0.1.0-win-x64.zip` | décompresser puis lancer `Kervan.exe` |
+| Code source | `Kervan-0.1.0-source.tar.gz` / `.zip` | `npm install` puis `npm run dev` ou `npm run desktop` |
+
+Dans l'application de bureau : F11 bascule le plein écran, F12 ouvre les outils de développement. La sauvegarde automatique et les parties sont dans le stockage local de l'application (dossier `Kervan` de `~/.config` sous Linux, `%APPDATA%` sous Windows).
+
+### Construire les paquets
+
+```bash
+npm install                    # installe aussi Electron et electron-builder
+npm run desktop                # lance l'application de bureau depuis les sources
+npm run dist:linux             # AppImage, .deb, .rpm et .tar.gz dans release/
+npm run dist:sh                # installateur autonome .sh (à partir du .tar.gz)
+npm run dist:source            # archives du code source dans release/
+npm run dist:win               # sur Windows : installateur NSIS, portable et zip
+npm run dist:win:zip           # sur Linux : archive Windows portable .zip uniquement
+```
+
+L'installateur Windows `Kervan-Setup-0.1.0.exe` (NSIS) et la version `Kervan-Portable-0.1.0.exe` se construisent sous Windows avec `npm run dist:win` (ou sous Linux avec Wine installé). Le paquet `.rpm` demande `rpmbuild` (`rpm` ou `rpm-build` selon la distribution).
+
+### Installateurs sur GitHub
+
+Les fichiers d'installation sont publiés dans la section **Releases** du dépôt : https://github.com/davidharputoglu/kervan/releases
+
+Le workflow GitHub Actions [`.github/workflows/build-installers.yml`](.github/workflows/build-installers.yml) construit le jeu sous Linux et sous Windows à chaque envoi sur `main` (ou sur un tag `v*`, ou manuellement), puis ajoute tous les fichiers d'installation à la Release de la version en cours (`v0.1.0`).
+
+## Fonctionnalités
+
+- **Design & thèmes** : Turquoise Océanique par défaut, thèmes Turquoise, Dark, Black OLED, Rétro OpenTTD 1994, créateur de thèmes personnalisés avec aperçu en direct, export/import JSON et sauvegarde locale.
+- **Accueil** : lancement rapide, nouvelle partie, scénarios (Intercités 1981, Bassin Sidérurgique 1950, Archipel Insulaire 2000), chargement, éditeur de carte, tutoriel en 6 étapes, paramètres, mentions légales (licence MIT en français, hommage OpenTTD, marques, vie privée).
+- **Cartes** : tailles 64 à 512, génération déterministe par graine, 4 climats, 4 formes terrestres, 5 reliefs, rivières, ratio d’eau, densités de villes et d’industries. Éditeur : terrassement, eau, arbres, villes, industries.
+- **Entreprise** : nom et PDG générés, 16 couleurs OpenTTD, siège social (HQ), cote de performance sur 1000 points avec grades, portrait PDG vectoriel SVG (12 attributs : peau, visage, coiffure, cheveux, yeux, iris, nez, expression, pilosité, lunettes/monocle, costume, cravate).
+- **Simulation** : 11 modes de transport (train, bus, camion, taxi, vélo, avion, navire, aéroglisseur, tramway, dirigeable, monorail), évolution historique 1950–2050+, 14 cargaisons, 11 industries avec chaînes de production, croissance des villes, économie (revenus à la distance, entretien, emprunts à intérêt, bilan mensuel), pannes selon la difficulté.
+- **Construction** : voies ferrées, routes, pistes cyclables, tramways, monorails, canaux (clic-glisser), 10 types de gares, dépôts, HQ, bulldozer, nivellement, inspection des tuiles.
+- **Rendu & HUD** : vue 3D WebGL Three.js ou isométrique 2.5D, minimap interactive, barre supérieure (trésorerie, date, vitesse pause/×1/×2/×4, menus), barre d’outils, répertoires (villes, industries, gares, aide), barre d’état.
+- **Paramètres** : 27 langues — français, anglais, espagnol, italien, portugais, arabe, allemand et 20 langues turciques (turc, azéri, turkmène, ouzbek, kazakh, kirghiz, tatar, bachkir, ouïghour, sakha, tchouvache, tatar de Crimée, gagaouze, karakalpak, koumyk, karatchaï-balkar, nogaï, touva, khakasse, altaï) ; arabe et ouïghour en RTL —, 7 devises, difficulté, moteur graphique, grille, courbes de niveau, volume (effets sonores synthétisés).
+
+## Licence
+
+Code publié sous licence MIT — voir le fichier [LICENSE](LICENSE). Copyright (c) 2026 David HARPUTOGLU.
+
+## Auteur
+
+Kervan est conçu et développé par **David HARPUTOGLU**, avec l’aide d’outils d’intelligence artificielle (IA).
+
+- E-mail : kasparof57@gmail.com
+- GitHub : https://github.com/davidharputoglu/kervan
+- Version actuelle : 0.1.0
+
+## Mentions
+
+Projet hommage à OpenTTD et Transport Tycoon, sans affiliation. Licence MIT. Toutes les données sont stockées localement dans le navigateur (localStorage).

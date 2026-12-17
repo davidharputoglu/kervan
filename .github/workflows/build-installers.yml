@@ -1,0 +1,81 @@
+name: Installateurs Kervan
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  linux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Installer rpmbuild
+        run: sudo apt-get update && sudo apt-get install -y rpm
+      - name: Installer les dépendances
+        run: npm ci
+      - name: Compiler le jeu
+        run: npm run build
+      - name: Construire AppImage, deb, rpm et tar.gz
+        run: npx electron-builder --linux --x64
+      - name: Construire l'installateur .sh
+        run: npm run dist:sh
+      - name: Construire les archives source
+        run: npm run dist:source
+      - uses: actions/upload-artifact@v4
+        with:
+          name: installers-linux
+          path: release/*
+          if-no-files-found: error
+
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Installer les dépendances
+        run: npm ci
+      - name: Construire l'installateur, le portable et l'archive zip
+        run: npm run dist:win
+      - uses: actions/upload-artifact@v4
+        with:
+          name: installers-windows
+          path: |
+            release/*.exe
+            release/*.zip
+          if-no-files-found: error
+
+  release:
+    needs: [linux, windows]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: installers-*
+          merge-multiple: true
+          path: dist-files
+      - name: Publier les fichiers d'installation dans GitHub Releases
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          VERSION=$(node -p "require('./package.json').version")
+          TAG="v$VERSION"
+          if ! gh release view "$TAG" >/dev/null 2>&1; then
+            gh release create "$TAG" --title "Kervan $VERSION" --notes "Fichiers d'installation de Kervan $VERSION pour Windows et Linux (Debian/Ubuntu, Fedora/RHEL, AppImage, script .sh, archive portable et code source)."
+          fi
+          gh release upload "$TAG" dist-files/* --clobber
