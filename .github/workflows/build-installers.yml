@@ -13,8 +13,8 @@ jobs:
   linux:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with:
           node-version: 22
           cache: npm
@@ -25,7 +25,13 @@ jobs:
       - name: Compiler le jeu
         run: npm run build
       - name: Construire AppImage, deb, rpm et tar.gz
-        run: npx electron-builder --linux --x64
+        shell: bash
+        run: |
+          npx electron-builder --linux --x64 > /tmp/eb-linux.log 2>&1 || {
+            tail -n 25 /tmp/eb-linux.log | while IFS= read -r line; do echo "::error::${line}"; done
+            exit 1
+          }
+          tail -n 15 /tmp/eb-linux.log
       - name: Construire l'installateur .sh
         run: npm run dist:sh
       - name: Construire les archives source
@@ -39,15 +45,21 @@ jobs:
   windows:
     runs-on: windows-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with:
           node-version: 22
           cache: npm
       - name: Installer les dépendances
         run: npm ci
       - name: Construire l'installateur, le portable et l'archive zip
-        run: npm run dist:win
+        shell: bash
+        run: |
+          npm run dist:win > /tmp/eb-win.log 2>&1 || {
+            tail -n 25 /tmp/eb-win.log | while IFS= read -r line; do echo "::error::${line}"; done
+            exit 1
+          }
+          tail -n 15 /tmp/eb-win.log
       - uses: actions/upload-artifact@v4
         with:
           name: installers-windows
@@ -60,8 +72,8 @@ jobs:
     needs: [linux, windows]
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with:
           node-version: 22
       - uses: actions/download-artifact@v4
