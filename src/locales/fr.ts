@@ -334,7 +334,7 @@ const fr: Record<string, string> = {
   homeDescLoad: 'Reprenez une sauvegarde locale ou la sauvegarde automatique.',
   homeDescEditor: 'Terraformez, plantez, ajoutez villes et industries, puis jouez.',
   homeDescTutorial: 'Six étapes guidées avec conseils pro et raccourcis essentiels.',
-  homeDescSettings: 'Thèmes, langues, devises, difficulté, moteur graphique et audio.',
+  homeDescSettings: 'Affichage, jeu, thèmes, langues, audio et données : export, import et réinitialisation.',
   homeDescLegal: 'Licence MIT, hommage OpenTTD, marques et vie privée.',
   homeChipModes: 'modes de transport',
   homeChipCargo: 'cargaisons',

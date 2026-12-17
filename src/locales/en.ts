@@ -332,7 +332,7 @@ const en: Record<string, string> = {
   homeDescLoad: 'Resume a local save or the autosave.',
   homeDescEditor: 'Terraform, plant trees, add towns and industries, then play.',
   homeDescTutorial: 'Six guided steps with pro tips and essential shortcuts.',
-  homeDescSettings: 'Themes, languages, currencies, difficulty, graphics engine and audio.',
+  homeDescSettings: 'Display, gameplay, themes, languages, audio and data: export, import and reset.',
   homeDescLegal: 'MIT licence, OpenTTD tribute, trademarks and privacy.',
   homeChipModes: 'transport modes',
   homeChipCargo: 'cargo types',
